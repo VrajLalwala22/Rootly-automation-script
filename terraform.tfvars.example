@@ -1,0 +1,75 @@
+# ============================================================
+# terraform.tfvars.example — Example Variable Values
+# ============================================================
+# Copy this file to terraform.tfvars and fill in real values.
+# NEVER commit terraform.tfvars containing real secrets.
+#
+#   cp terraform.tfvars.example terraform.tfvars
+# ============================================================
+
+# ------------------------------------------------------------
+# Environment
+# ------------------------------------------------------------
+environment = "prod"
+
+# ------------------------------------------------------------
+# Team
+# ------------------------------------------------------------
+team_name        = "Playbook Automation"
+team_description = "Team responsible for automated playbook execution during incidents."
+
+# ------------------------------------------------------------
+# Service
+# ------------------------------------------------------------
+service_name        = "Monitoring - Service Resources"
+service_description = "Encompasses all monitored infrastructure resources (CPU, memory, disk)."
+service_color       = "0EA5E9"   # Sky blue — change to match your org palette
+
+# ------------------------------------------------------------
+# Severity
+# ------------------------------------------------------------
+severity_slug = "sev3"
+
+# ------------------------------------------------------------
+# Playbooks
+# To add future playbooks, uncomment and add entries below.
+# No Terraform code changes required — only tfvars.
+# ------------------------------------------------------------
+playbooks = {
+  monitoring = {
+    title       = "Monitoring Service Playbook"
+    description = "Standard runbook for incidents involving monitored infrastructure resources."
+  }
+
+  # -- Phase 2: Uncomment to add investigation playbooks --
+  # cpu = {
+  #   title       = "CPU Investigation"
+  #   description = "Step-by-step guide for investigating high CPU utilisation incidents."
+  # }
+  # memory = {
+  #   title       = "Memory Investigation"
+  #   description = "Step-by-step guide for investigating memory pressure incidents."
+  # }
+  # disk = {
+  #   title       = "Disk Investigation"
+  #   description = "Step-by-step guide for investigating disk space and I/O incidents."
+  # }
+}
+
+# ------------------------------------------------------------
+# Alert-to-Incident Workflow
+# ------------------------------------------------------------
+workflow_name        = "Alert to Incident Workflow"
+workflow_description = "Automatically create a SEV3 incident for any Grafana alert."
+workflow_enabled     = true
+
+# Sources that trigger the workflow.
+# Add more sources if you onboard additional alerting tools.
+workflow_alert_sources = ["grafana"]
+
+# ------------------------------------------------------------
+# Incident Defaults
+# ------------------------------------------------------------
+incident_title   = "Monitoring alert incident"
+incident_summary = "Automatically created from Grafana alert."
+incident_private = false

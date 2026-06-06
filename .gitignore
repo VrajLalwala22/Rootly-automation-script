@@ -1,0 +1,41 @@
+# Terraform state files — never commit these
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Terraform plan files — may contain sensitive values
+*.tfplan
+*.plan
+
+# Terraform variable files with real values — never commit
+# (the .example file is safe to commit)
+terraform.tfvars
+!terraform.tfvars.example
+environments/**/*.tfvars
+!environments/**/*.tfvars.example
+
+# Terraform working directories
+.terraform/
+.terraform.lock.hcl
+
+# Override files (local developer customisations)
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Crash log
+crash.log
+crash.*.log
+
+# Generated config from terraform plan -generate-config-out
+generated.tf
+
+# Environment variable files
+.env
+.env.*
+!.env.example
+
+# OS-specific
+.DS_Store
+Thumbs.db
